@@ -99,25 +99,8 @@ HealthInsight/
 └── healthinsight_platform/
     └── app.py                  # Main Streamlit application
 
-```
-
----
-
-## ⚠️ Disclaimer
-
-This application is intended for healthcare data exploration, operational analytics, and academic/portfolio demonstration. Results generated from uploaded datasets are for analytical purposes only and do not replace clinical judgment or medical diagnosis.
 
 ```
-
-### Save and Push `README.md` From PowerShell
-
-Run this in `C:\Users\Kunal\OneDrive\Desktop\HealthCare(3)_Hemant` to write `README.md` and push it to GitHub:
-
-```powershell
-@"
-# 🏥 HealthInsight — Clinical & Operational Intelligence Platform
-
-**HealthInsight** is an interactive healthcare data analytics web application built with **Python**, **Streamlit**, **Pandas**, **NumPy**, **Plotly**, and **FPDF2**. All KPIs, charts, statistical summaries, and downloadable reports are computed dynamically from healthcare CSV datasets, with support for custom file uploads, automated data cleaning, light/dark themes, and global record search.
 
 ## 📊 Key Modules (13 Integrated Views)
 - **Dashboard:** Executive KPIs, filters, and monthly admission/discharge, demographic, disease, and cost charts.
@@ -142,19 +125,3 @@ python -m venv venv
 pip install streamlit pandas numpy plotly fpdf2
 streamlit run app.py
 
-```
-
-## ⚠️ Disclaimer
-
-For healthcare analytics, operational exploration, and academic/portfolio use only—not for medical diagnosis.
-"@ | Out-File -FilePath README.md -Encoding utf8
-
-git add README.md
-git commit -m "Add project README"
-git push
-
-```
-
-* *Verification:* Open `[https://github.com/hemantkumar-0110/HealthInsight](https://github.com/hemantkumar-0110/HealthInsight)` in your browser and confirm `README.md` renders on the repository home page.
-
-```
