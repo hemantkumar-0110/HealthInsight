@@ -1,4 +1,7 @@
-# HealthInsight
+# 🏥 HealthInsight — Clinical & Operational Intelligence Platform
+
+**🔗 Live App:** [https://healthinsight-gbxsikcjyk97b2rqejnjq6.streamlit.app/](https://healthinsight-gbxsikcjyk97b2rqejnjq6.streamlit.app/)
+
 ```python
 with open("healthinsight_platform/app.py", "r", encoding="utf-8") as f:
     text = f.read()
@@ -22,13 +25,13 @@ FileNotFoundError: [Errno 2] No such file or directory: 'healthinsight_platform/
 Here is a complete `README.md` ready for your **HealthInsight** repository (`[https://github.com/hemantkumar-0110/HealthInsight](https://github.com/hemantkumar-0110/HealthInsight)`).
 
 ```markdown
-# 🏥 HealthInsight — Clinical & Operational Intelligence Platform
+# ðŸ¥ HealthInsight â€” Clinical & Operational Intelligence Platform
 
 **HealthInsight** is an interactive healthcare data analytics web application built with **Python**, **Streamlit**, **Pandas**, **NumPy**, **Plotly**, and **FPDF2**. All KPIs, charts, statistical summaries, and downloadable reports are computed dynamically from healthcare CSV datasets, with support for custom file uploads, automated data cleaning, light/dark themes, and global record search.
 
 ---
 
-## 📊 Key Modules (13 Integrated Views)
+## ðŸ“Š Key Modules (13 Integrated Views)
 
 * **Dashboard:** Executive KPI cards (unique patients, admissions, average age, average length of stay, cumulative expenses, readmission risk, and bed occupancy gauge) with date range, department, and gender filters alongside monthly admission/discharge trends, demographic breakdowns, and department cost charts.
 * **Patient Analytics:** Searchable, sortable, and paginated patient records table with an individual **Patient Clinical Profile Inspector**.
@@ -46,7 +49,7 @@ Here is a complete `README.md` ready for your **HealthInsight** repository (`[ht
 
 ---
 
-## 🛠️ Tech Stack
+## ðŸ› ï¸ Tech Stack
 
 * **Web Framework:** Streamlit
 * **Data Manipulation & Numerics:** Pandas, NumPy
@@ -55,7 +58,7 @@ Here is a complete `README.md` ready for your **HealthInsight** repository (`[ht
 
 ---
 
-## ⚙️ Local Setup & Run (Windows PowerShell)
+## âš™ï¸ Local Setup & Run (Windows PowerShell)
 
 1. **Clone the repository and enter the project directory:**
    ```powershell
@@ -90,19 +93,19 @@ streamlit run app.py
 
 ---
 
-## 📁 Repository Layout
+## ðŸ“ Repository Layout
 
 ```text
 HealthInsight/
-├── .gitignore
-├── README.md
-└── healthinsight_platform/
-    └── app.py                  # Main Streamlit application
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ README.md
+â””â”€â”€ healthinsight_platform/
+    â””â”€â”€ app.py                  # Main Streamlit application
 
 
 ```
 
-## 📊 Key Modules (13 Integrated Views)
+## ðŸ“Š Key Modules (13 Integrated Views)
 - **Dashboard:** Executive KPIs, filters, and monthly admission/discharge, demographic, disease, and cost charts.
 - **Patient Analytics:** Searchable, sortable, paginated patient records and individual **Patient Clinical Profile Inspector**.
 - **Disease Analysis:** Disease rankings, demographic breakdowns, monthly trends, and department-by-diagnosis matrix.
@@ -112,13 +115,13 @@ HealthInsight/
 - **Exploratory Data Analysis (EDA):** Numeric summary stats, correlation heatmap, histogram/box plot, scatter plot, and categorical charts.
 - **Insights & Findings, Reports & Downloads, Notifications, User Profile, Settings, and About Project.**
 
-## 🛠️ Tech Stack
+## ðŸ› ï¸ Tech Stack
 - **Frontend:** Streamlit
 - **Data Processing:** Pandas, NumPy
 - **Charts:** Plotly Express, Plotly Graph Objects
 - **PDF Export:** FPDF2
 
-## 🚀 Run Locally
+## ðŸš€ Run Locally
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
