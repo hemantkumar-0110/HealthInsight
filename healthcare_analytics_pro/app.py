@@ -1,9 +1,18 @@
-import streamlit as st
-import pandas as pd
+from pathlib import Path
 import numpy as np
+import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import os
+import streamlit as st
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+@st.cache_data
+def load_default_dataset() -> pd.DataFrame:
+    csv_path = BASE_DIR / "data" / "enterprise_healthcare_data.csv"
+    return pd.read_csv(csv_path)
+
 
 st.set_page_config(
     page_title="MedPulse | Enterprise Healthcare Analytics",
@@ -87,9 +96,9 @@ if data_mode == "Upload Custom CSV File":
     if uploaded:
         df = pd.read_csv(uploaded)
 else:
-    sample_file = os.path.join("data", "enterprise_healthcare_data.csv")
-    if os.path.exists(sample_file):
-        df = pd.read_csv(sample_file)
+    csv_path = BASE_DIR / "data" / "enterprise_healthcare_data.csv"
+    if csv_path.exists():
+        df = load_default_dataset()
 
 if df is None or df.empty:
     st.info("Upload a CSV file above to automatically generate your clinical & operational dashboard.")
@@ -128,6 +137,7 @@ work_df["Month_Num"] = work_df[date_col].dt.month
 work_df["Month_Name"] = work_df[date_col].dt.strftime("%b")
 work_df["Year_Month"] = work_df[date_col].dt.to_period("M").astype(str)
 
+
 def map_season(m):
     if m in [12, 1, 2]:
         return "Winter"
@@ -136,6 +146,7 @@ def map_season(m):
     elif m in [6, 7, 8, 9]:
         return "Monsoon"
     return "Post-Monsoon"
+
 
 work_df["Season"] = work_df["Month_Num"].apply(map_season)
 
@@ -217,10 +228,10 @@ tab_exec, tab_season, tab_region, tab_ops, tab_records = st.tabs([
     "📋 Patient Directory & Export"
 ])
 
-# TAB 1: EXECUTIVE OVERVIEW (Mirrors the clean multi-widget layout in the user's reference image)
+# TAB 1: EXECUTIVE OVERVIEW
 with tab_exec:
     row1_c1, row1_c2, row1_c3 = st.columns([2.2, 1.3, 1.3])
-    
+
     with row1_c1:
         monthly_all = fdf.groupby("Year_Month").size().reset_index(name="Admissions").sort_values("Year_Month")
         fig_area = px.area(
@@ -252,14 +263,13 @@ with tab_exec:
         st.plotly_chart(fig_pie, use_container_width=True)
 
     with row1_c3:
-        # Highlight Spotlight Card (Inspired by the dark blue 'Kidney Damage / Oncology' card in the image)
         spotlight_dis = st.selectbox("Spotlight Disease Tracker", diseases_list, index=0)
         spot_df = fdf[fdf[disease_col] == spotlight_dis]
         spot_monthly = spot_df.groupby("Month_Name").size().reindex(
             ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], fill_value=0
         ).reset_index()
         spot_monthly.columns = ["Month", "Cases"]
-        
+
         st.markdown(f"""
         <div class="highlight-banner">
             <div style="font-size:0.8rem; opacity:0.85; text-transform:uppercase;">Disease Spotlight</div>
