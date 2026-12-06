@@ -1,2 +1,160 @@
 # HealthInsight
-HealthInsight is a Python and Streamlit healthcare analytics app with 13 modules—dashboard KPIs, patient records, disease trends, hospital &amp; financial analytics, CSV cleaning, EDA, automated insights, and PDF/CSV exports—computed live from uploaded datasets using Pandas, NumPy, Plotly, and FPDF2.
+```python
+with open("healthinsight_platform/app.py", "r", encoding="utf-8") as f:
+    text = f.read()
+
+for line in text.splitlines():
+    if "page =" in line or "st.title" in line or "def " in line or "Health@" in line or "admin@healthinsight.org" in line:
+        print(line)
+
+
+```
+
+```text
+Traceback (most recent call last):
+  File "<xbox-string>", line 1, in <module>
+    with open("healthinsight_platform/app.py", "r", encoding="utf-8") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'healthinsight_platform/app.py'
+
+
+```
+
+Here is a complete `README.md` ready for your **HealthInsight** repository (`[https://github.com/hemantkumar-0110/HealthInsight](https://github.com/hemantkumar-0110/HealthInsight)`).
+
+```markdown
+# 🏥 HealthInsight — Clinical & Operational Intelligence Platform
+
+**HealthInsight** is an interactive healthcare data analytics web application built with **Python**, **Streamlit**, **Pandas**, **NumPy**, **Plotly**, and **FPDF2**. All KPIs, charts, statistical summaries, and downloadable reports are computed dynamically from healthcare CSV datasets, with support for custom file uploads, automated data cleaning, light/dark themes, and global record search.
+
+---
+
+## 📊 Key Modules (13 Integrated Views)
+
+* **Dashboard:** Executive KPI cards (unique patients, admissions, average age, average length of stay, cumulative expenses, readmission risk, and bed occupancy gauge) with date range, department, and gender filters alongside monthly admission/discharge trends, demographic breakdowns, and department cost charts.
+* **Patient Analytics:** Searchable, sortable, and paginated patient records table with an individual **Patient Clinical Profile Inspector**.
+* **Disease Analysis:** Top diagnoses, case counts and shares, average age/stay/cost by disease, demographic splits, monthly disease trends, and a department-by-diagnosis matrix.
+* **Hospital Performance:** Department-wise admission volume, average length of stay, recovery and readmission rates, bed occupancy metrics, efficiency scatter plots, and monthly volume vs. stay charts.
+* **Financial Analysis:** Total expenditure, average and median cost per admission, top-spend department highlights, department cost breakdowns, monthly spend trends, and cost distributions by admission type.
+* **Data Upload & Cleaning:** Custom CSV upload, upload history tracking, column/missing-value/type audit table, duplicate row removal, median/mode missing-value imputation, reset to raw data, cleaning log, and cleaned CSV download.
+* **Exploratory Data Analysis (EDA):** Numeric summary statistics (mean, median, mode, standard deviation, min, max), correlation heatmap, histogram with box plot, scatter explorer, and categorical frequency charts.
+* **Insights & Findings:** Dynamically generated observations and highlights from the active dataset.
+* **Reports & Downloads:** Date-windowed export for executive **PDF** reports, filtered **CSV** datasets, department KPI summary **CSV** files, and standalone interactive **HTML** charts.
+* **Notifications:** Operational and data-quality alerts with read/unread management.
+* **User Profile:** Analyst profile card and editable display name/role settings.
+* **Settings:** Configurable total hospital bed capacity (used for occupancy calculations) and dark/light theme toggle.
+* **About Project:** Architecture summary and usage disclaimer.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Web Framework:** Streamlit
+* **Data Manipulation & Numerics:** Pandas, NumPy
+* **Interactive Visualizations:** Plotly Express, Plotly Graph Objects
+* **PDF Report Generation:** FPDF2 (`fpdf`)
+
+---
+
+## ⚙️ Local Setup & Run (Windows PowerShell)
+
+1. **Clone the repository and enter the project directory:**
+   ```powershell
+   git clone [https://github.com/hemantkumar-0110/HealthInsight.git](https://github.com/hemantkumar-0110/HealthInsight.git)
+   cd HealthInsight
+
+```
+
+2. **Create and activate a virtual environment:**
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+
+```
+
+
+3. **Install dependencies:**
+```powershell
+pip install streamlit pandas numpy plotly fpdf2
+
+```
+
+
+4. **Launch the app:**
+```powershell
+streamlit run app.py
+
+```
+
+
+*(If `app.py` is inside a subfolder such as `healthinsight_platform\app.py`, run `streamlit run healthinsight_platform\app.py`.)*
+
+---
+
+## 📁 Repository Layout
+
+```text
+HealthInsight/
+├── .gitignore
+├── README.md
+└── healthinsight_platform/
+    └── app.py                  # Main Streamlit application
+
+```
+
+---
+
+## ⚠️ Disclaimer
+
+This application is intended for healthcare data exploration, operational analytics, and academic/portfolio demonstration. Results generated from uploaded datasets are for analytical purposes only and do not replace clinical judgment or medical diagnosis.
+
+```
+
+### Save and Push `README.md` From PowerShell
+
+Run this in `C:\Users\Kunal\OneDrive\Desktop\HealthCare(3)_Hemant` to write `README.md` and push it to GitHub:
+
+```powershell
+@"
+# 🏥 HealthInsight — Clinical & Operational Intelligence Platform
+
+**HealthInsight** is an interactive healthcare data analytics web application built with **Python**, **Streamlit**, **Pandas**, **NumPy**, **Plotly**, and **FPDF2**. All KPIs, charts, statistical summaries, and downloadable reports are computed dynamically from healthcare CSV datasets, with support for custom file uploads, automated data cleaning, light/dark themes, and global record search.
+
+## 📊 Key Modules (13 Integrated Views)
+- **Dashboard:** Executive KPIs, filters, and monthly admission/discharge, demographic, disease, and cost charts.
+- **Patient Analytics:** Searchable, sortable, paginated patient records and individual **Patient Clinical Profile Inspector**.
+- **Disease Analysis:** Disease rankings, demographic breakdowns, monthly trends, and department-by-diagnosis matrix.
+- **Hospital Performance:** Department admission volume, average stay, recovery/readmission rates, and bed occupancy.
+- **Financial Analysis:** Total, average, and median cost breakdowns across departments, months, and admission types.
+- **Data Upload & Cleaning:** CSV upload, column/missing-value audit, duplicate removal, median/mode imputation, cleaning log, and CSV export.
+- **Exploratory Data Analysis (EDA):** Numeric summary stats, correlation heatmap, histogram/box plot, scatter plot, and categorical charts.
+- **Insights & Findings, Reports & Downloads, Notifications, User Profile, Settings, and About Project.**
+
+## 🛠️ Tech Stack
+- **Frontend:** Streamlit
+- **Data Processing:** Pandas, NumPy
+- **Charts:** Plotly Express, Plotly Graph Objects
+- **PDF Export:** FPDF2
+
+## 🚀 Run Locally
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install streamlit pandas numpy plotly fpdf2
+streamlit run app.py
+
+```
+
+## ⚠️ Disclaimer
+
+For healthcare analytics, operational exploration, and academic/portfolio use only—not for medical diagnosis.
+"@ | Out-File -FilePath README.md -Encoding utf8
+
+git add README.md
+git commit -m "Add project README"
+git push
+
+```
+
+* *Verification:* Open `[https://github.com/hemantkumar-0110/HealthInsight](https://github.com/hemantkumar-0110/HealthInsight)` in your browser and confirm `README.md` renders on the repository home page.
+
+```
